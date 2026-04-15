@@ -94,19 +94,23 @@ source /path/to/campus-device-management/sql/init.sql
 mysql -u root -p < sql/init.sql
 ```
 
-### 2. 后端启动
+### 2. 配置环境变量
+
+```bash
+cp .env.example .env
+# 编辑 .env，填入数据库密码和 JWT 密钥
+```
+
+### 3. 后端启动
 
 ```bash
 cd backend
 
-# 修改数据库连接（src/main/resources/application.yml）
-# spring.datasource.url / username / password
-
-# 启动应用（默认端口 8080）
+# 启动应用（默认端口 8080，使用 dev 环境配置）
 mvn spring-boot:run
 ```
 
-### 3. 前端启动
+### 4. 前端启动
 
 ```bash
 cd frontend
@@ -118,11 +122,11 @@ npm install
 npm run dev
 ```
 
-### 4. 访问系统
+### 5. 访问系统
 
 打开浏览器访问：<http://localhost:3000>
 
-### 5. 默认账号
+### 6. 默认账号
 
 | 账号 | 密码 | 角色 |
 |------|------|------|
@@ -131,6 +135,20 @@ npm run dev
 | user1 | user123 | 普通用户 |
 
 > ⚠️ **安全提示**：生产环境请务必修改默认密码。
+
+---
+
+## Docker 部署
+
+```bash
+# 使用 docker-compose 一键启动
+cp .env.example .env
+# 编辑 .env 填入密码和密钥
+
+docker-compose up -d
+```
+
+访问：<http://localhost>（前端）和 <http://localhost:8080>（后端 API）
 
 ---
 
@@ -155,6 +173,18 @@ npm run dev
 | 故障详情 | 数据分析 |
 |---------|---------|
 | ![故障详情](docs/images/fault-detail.png) | ![数据分析](docs/images/dashboard.png) |
+
+---
+
+## 文档
+
+| 文档 | 说明 |
+|------|------|
+| [部署指南](docs/deployment.md) | 完整的开发/生产部署说明 |
+| [架构设计](docs/ARCHITECTURE.md) | 系统架构和技术方案 |
+| [API 指南](docs/API_GUIDE.md) | 接口说明和使用示例 |
+| [用户手册](docs/user-manual.md) | 系统功能使用说明 |
+| [贡献指南](CONTRIBUTING.md) | 开发规范和贡献流程 |
 
 ---
 
